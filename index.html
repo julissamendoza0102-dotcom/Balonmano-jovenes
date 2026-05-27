@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FF6B35">
+    <title>¡Aprende Balonmano!</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/html/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkFwcmVuZGUgQmFsb25tYW5vIiwKICAic2hvcnRfbmFtZSI6ICJCYWxvbm1hbm8iLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI0ZGRjlGMCIsCiAgInRoZW1lX2NvbG9yIjogIiNGRjZCMzUiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7dXRmOCw8c3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDEwMCAxMDAnPjx0ZXh0IHk9JzgwJyBmb250LXNpemU9JzcwJz7wn9PfkPCfjrAnPC90ZXh0Pjwvc3ZnPiIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
+
+    <style>
+        :root {
+            --naranja: #FF6B35;
+            --amarillo: #FFD60A;
+            --azul: #1B74E4;
+            --verde: #2ECC71;
+            --rojo: #E74C3C;
+            --fondo: #FFF9F0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--fondo);
+            color: #2b2b2b;
+            font-size: 19px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+        }
+
+        /* --- ANIMACIONES CSS --- */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes wiggle {
+            0%, 90%, 100% { transform: rotate(0deg); }
+            93% { transform: rotate(-5deg); }
+            96% { transform: rotate(5deg); }
+        }
+
+        .mascota-bounce {
+            animation: bounce 2.5s infinite ease-in-out;
+            font-size: 5rem;
+            display: inline-block;
+        }
+
+        .mascota-wiggle {
+            animation: wiggle 4s infinite ease-in-out;
+            font-size: 4.5rem;
+            display: inline-block;
+        }
+
+        /* --- CARDS E INTERACCIONES --- */
+        .card-custom {
+            background: #ffffff;
+            border: 4px solid #2b2b2b;
+            border-radius: 24px;
+            box-shadow: 0 8px 0 #2b2b2b;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 14px 0 #2b2b2b;
+        }
+
+        .step-custom {
+            background: #ffffff;
+            border: 3px solid #2b2b2b;
+            border-radius: 20px;
+            padding: 16px;
+            transition: transform 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-custom:hover {
+            transform: translateX(8px);
+        }
+
+        .badge-numero {
+            background-color: var(--azul);
+            color: white;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 24px;
+            border: 3px solid #2b2b2b;
+            flex-shrink: 0;
+        }
+
+        /* --- QUIZ --- */
+        .btn-option {
+            background: white;
+            border: 3px solid #2b2b2b;
+            border-radius: 16px;
+            padding: 14px 20px;
+            font-weight: 800;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 12px;
+            box-shadow: 0 5px 0 #2b2b2b;
+            transition: all 0.1s ease;
+            min-height: 44px; /* Touch target guaranteed */
+        }
+
+        .btn-option:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #2b2b2b;
+        }
+
+        .btn-option.correct {
+            background-color: var(--verde) !important;
+            color: white !important;
+        }
+
+        .btn-option.wrong {
+            background-color: var(--rojo) !important;
+            color: white !important;
+        }
+
+        /* --- PWA BANNER --- */
+        #pwa-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--amarillo);
+            border: 4px solid #2b2b2b;
+            border-radius: 20px;
+            box-shadow: 0 8px 0 #2b2b2b;
+            z-index: 1000;
+            transform: translateY(150px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #pwa-banner.show {
+            transform: translateY(0);
+        }
+
+        /* --- ACCESIBILIDAD --- */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pwa-banner" class="p-3 text-center d-flex justify-content-between align-items-center container-sm" role="alert" aria-live="polite">
+        <span class="fw-bold">📱 ¡Instala este juego en tu pantalla de inicio hoy mismo!</span>
+        <button id="btn-install" class="btn btn-dark fw-bold px-4 py-2" style="border-radius:12px; min-height:44px;">¡Instalar!</button>
+    </div>
+
+    <header class="container text-center py-5">
+        <div class="mascota-bounce" aria-hidden="true">🦁</div>
+        <h1 class="display-3 text-dark mt-2">¡Aprende Balonmano!</h1>
+        <span class="badge px-4 py-2 text-dark fs-5" style="background-color: var(--amarillo); border: 3px solid #2b2b2b; border-radius: 30px;">
+            🤾‍♂️ ¡Tu Guía Rápida Interactiva!
+        </span>
+    </header>
+
+    <main class="container">
+        
+        <section class="row justify-content-center mb-5">
+            <div class="col-md-8 text-center">
+                <div class="card-custom text-white position-relative" style="background-color: var(--naranja);">
+                    <div class="mascota-wiggle position-absolute top-0 start-50 translate-middle-x" style="margin-top: -65px;" aria-hidden="true">🦁</div>
+                    <h2 class="mt-4 pt-2">¡Hola, soy Leo! 👋</h2>
+                    <p class="fs-4 mb-0">¿Estás listo para descubrir el juego más rápido del mundo entero? ¡Mira abajo!</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-5" style="border: 2px solid #2b2b2b; opacity: 1;">
+
+        <section class="text-center mb-5">
+            <h2 class="mb-4">🎯 El Objetivo Principal</h2>
+            <div class="card-custom mx-auto" style="max-width: 500px; background-color: var(--amarillo);">
+                <span class="d-block text-uppercase fw-black" style="font-size: 5.5rem; font-family:'Baloo 2'; line-height: 1;">¡GOL!</span>
+                <p class="fs-4 mt-2 mb-0 fw-bold">Ganará el equipo que meta más goles lanzando el balón con las manos dentro de la red del rival.</p>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="text-center mb-4">📊 4 Datos Súper Importantes</h2>
+            <div class="row g-4">
+                <div class="col-sm-6">
+                    <div class="card-custom h-100">
+                        <div class="fs-1 mb-2">👥 7 Jugadores</div>
+                        <p class="mb-0">Cada equipo tiene 7 jugadores en la cancha buscando ganar el partido juntos.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card-custom h-100">
+                        <div class="fs-1 mb-2">👟 3 Pasos</div>
+                        <p class="mb-0">Puedes correr con el balón en tus manos, ¡pero da un máximo de 3 pasos antes de botar o pasar!</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card-custom h-100">
+                        <div class="fs-1 mb-2">⏱️ 30 Minutos</div>
+                        <p class="mb-0">Un partido de mayores se juega en dos tiempos veloces de 30 minutos cada uno.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="card-custom h-100">
+                        <div class="fs-1 mb-2">⛔ Zona de 6m</div>
+                        <p class="mb-0">Nadie excepto el portero puede pisar el gran área semicircular de 6 metros.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="text-center mb-4">🔥 El Camino del Campeón: ¿Cómo anotar?</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 d-flex flex-column gap-3">
+                    <div class="step-custom">
+                        <div class="badge-numero me-3">1</div>
+                        <div><strong>¡Bota y avanza!</strong> Lleva el balón dando botes contra el suelo sin usar los dos pies.</div>
+                    </div>
+                    <div class="step-custom">
+                        <div class="badge-numero me-3">2</div>
+                        <div><strong>¡Salta fuerte!</strong> Levántate alto por los aires antes de pisar la línea del área prohibida.</div>
+                    </div>
+                    <div class="step-custom">
+                        <div class="badge-numero me-3">3</div>
+                        <div><strong>¡Lanza a la red!</strong> Dispara con todas tus fuerzas usando las yemas de tus dedos antes de caer.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5 text-center">
+            <h2 class="mb-3">🏟️ Mira la Cancha de Juego</h2>
+            <p>La cancha mide 40 metros de largo por 20 metros de ancho. ¡Es enorme!</p>
+            <div class="mx-auto card-custom p-2" style="max-width: 600px; background: #2ECC71;">
+                <svg viewBox="0 0 400 200" width="100%" height="auto" style="border: 4px solid white; background-color: #2ECC71;" aria-label="Mapa táctico del campo de balonmano">
+                    <line x1="200" y1="0" x2="200" y2="200" stroke="white" stroke-width="3" />
+                    <circle cx="200" cy="100" r="15" fill="none" stroke="white" stroke-width="3" />
+                    <rect x="0" y="80" width="10" height="40" fill="white" stroke="#2b2b2b" stroke-width="2"/>
+                    <path d="M 0,40 A 60,60 0 0,1 60,100 A 60,60 0 0,1 0,160" fill="none" stroke="white" stroke-width="3" stroke-dasharray="2 2" />
+                    <rect x="390" y="80" width="10" height="40" fill="white" stroke="#2b2b2b" stroke-width="2"/>
+                    <path d="M 400,40 A 60,60 0 0,0 340,100 A 60,60 0 0,0 400,160" fill="none" stroke="white" stroke-width="3" stroke-dasharray="2 2" />
+                    <text x="30" y="105" font-size="16">🧤</text> <text x="350" y="105" font-size="16">🧤</text> <text x="140" y="60" font-size="16">🤾‍♂️</text>
+                    <text x="240" y="150" font-size="16">🤾‍♀️</text>
+                </svg>
+            </div>
+        </section>
+
+        <section class="row justify-content-center mb-5">
+            <div class="col-md-8">
+                <div class="card-custom text-white text-center" style="background-color: var(--azul);">
+                    <div class="fs-1">🧤 El Guardián del Arco</div>
+                    <h3 class="mt-2">El Portero es un Héroe</h3>
+                    <p class="mb-0 px-3">Es el único jugador autorizado para tocar el balón con cualquier parte de su cuerpo (¡incluso los pies!) dentro de su área para desviar los tiros.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5 row justify-content-center">
+            <div class="col-md-8">
+                <div class="card-custom" style="background-color: #ffffff;">
+                    <h2 class="text-center mb-4">🏆 ¡Demuestra lo que Sabes!</h2>
+                    <div id="quiz-box">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-dark fs-6" id="quiz-number">Pregunta 1 de 4</span>
+                            <span class="fw-bold text-success" id="quiz-score">Puntos: 0</span>
+                        </div>
+                        <h4 id="quiz-question" class="mb-4">Cargando pregunta...</h4>
+                        <div id="quiz-options" class="d-flex flex-column">
+                            </div>
+                        <div id="quiz-feedback" class="mt-3 text-center fw-bold fs-4" aria-live="polite"></div>
+                        <button id="btn-next" class="btn btn-dark w-100 mt-3 py-3 fw-bold d-none" style="border-radius: 16px; font-size:1.2rem;">¡Siguiente Pregunta! ➡️</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-5 mt-5" style="border-top: 6px solid var(--naranja);">
+        <div class="container">
+            <p class="fs-4 mb-2">⚽ ¡El balonmano es pura diversión y velocidad!</p>
+            <p class="text-muted mb-4" style="font-size:0.95rem;">Contenido pedagógico basado en datos históricos y reglas oficiales de la IHF y reportajes deportivos.</p>
+            <hr class="bg-light mx-auto my-3" style="width: 60px; height: 3px;">
+            <p class="mb-1">Creado por: <strong>Amelia Mendoza</strong></p>
+            <p class="mb-0 text-muted" style="font-size:0.9rem;">Institución Educativa Superior · 2026 · Asignatura de Recursos Digitales</p>
+            <p class="mt-4 mb-0 text-muted" style="font-size:0.8rem;">Fuente de referencia técnica: Stanford University Open Virtual Assistant Lab (https://storm.genie.stanford.edu/article/1594149) y reportajes de EL MUNDO.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- BANCO DE PREGUNTAS DEL QUIZ ---
+        const questions = [
+            {
+                q: "¿Cuál es el objetivo principal del balonmano?",
+                options: ["Meter canastas", "Marcar goles con la mano", "Patear el balón lejos", "Correr sin que te toquen"],
+                correct: 1
+            },
+            {
+                q: "¿Cuántos jugadores tiene cada equipo en la cancha?",
+                options: ["11 jugadores", "5 jugadores", "7 jugadores", "9 jugadores"],
+                correct: 2
+            },
+            {
+                q: "¿Cuántos pasos máximos puedes dar sin botar el balón?",
+                options: ["1 paso", "3 pasos", "5 pasos", "¡Todos los que quieras!"],
+                correct: 1
+            },
+            {
+                q: "¿Quién puede pisar el área grande de los 6 metros?",
+                options: ["Cualquier jugador", "Solo los atacantes", "Nadie, solo el portero", "Los árbitros únicamente"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const questionEl = document.getElementById('quiz-question');
+        const optionsContainer = document.getElementById('quiz-options');
+        const feedbackEl = document.getElementById('quiz-feedback');
+        const nextBtn = document.getElementById('btn-next');
+        const scoreEl = document.getElementById('quiz-score');
+        const numberEl = document.getElementById('quiz-number');
+
+        function loadQuestion() {
+            feedbackEl.textContent = "";
+            nextBtn.classList.add('d-none');
+            
+            let currentQ = questions[currentQuestionIndex];
+            numberEl.textContent = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
+            questionEl.textContent = currentQ.q;
+            optionsContainer.innerHTML = "";
+
+            currentQ.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = "btn-option";
+                button.textContent = option;
+                button.setAttribute('aria-label', `Opción: ${option}`);
+                button.onclick = () => checkAnswer(index, button);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex, clickedButton) {
+            const currentQ = questions[currentQuestionIndex];
+            const allButtons = optionsContainer.querySelectorAll('.btn-option');
+            
+            // Deshabilitar todos los botones tras responder
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === currentQ.correct) {
+                clickedButton.classList.add('correct');
+                feedbackEl.innerHTML = "🎉 ¡Excelente! ¡Respuesta Correcta! 🦁";
+                feedbackEl.style.color = "var(--verde)";
+                score += 25; // 4 preguntas = 100 puntos totales
+                scoreEl.textContent = `Puntos: ${score}`;
+            } else {
+                clickedButton.classList.add('wrong');
+                allButtons[currentQ.correct].classList.add('correct'); // Mostrar la correcta
+                feedbackEl.innerHTML = "💥 ¡Casi! Revisa los datos de arriba e inténtalo de nuevo.";
+                feedbackEl.style.color = "var(--rojo)";
+            }
+
+            nextBtn.classList.remove('d-none');
+        }
+
+        nextBtn.onclick = () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                // Pantalla final del Quiz
+                numberEl.textContent = "¡Quiz Terminado!";
+                questionEl.textContent = `¡Felicidades! Lograste un total de ${score} puntos de 100 posibles.`;
+                optionsContainer.innerHTML = "";
+                feedbackEl.innerHTML = "🏆 ¡Eres todo un experto en Balonmano! 🚀";
+                feedbackEl.style.color = "var(--azul)";
+                nextBtn.classList.add('d-none');
+                
+                // Botón de reinicio incorporado
+                const restartBtn = document.createElement('button');
+                restartBtn.className = "btn btn-outline-dark w-100 py-2 mt-2 fw-bold";
+                restartBtn.style.borderRadius = "16px";
+                restartBtn.textContent = "🔄 Volver a Jugar";
+                restartBtn.onclick = () => {
+                    currentQuestionIndex = 0;
+                    score = 0;
+                    scoreEl.textContent = "Puntos: 0";
+                    loadQuestion();
+                };
+                optionsContainer.appendChild(restartBtn);
+            }
+        };
+
+        // Iniciar el quiz al cargar la página
+        window.onload = () => {
+            loadQuestion();
+        };
+
+        // --- SERVICE WORKER INLINE Y REGISTRO PWA ---
+        const swCode = `
+            const CACHE_NAME = 'balonmano-kids-v1';
+            const ASSETS = [
+                '/',
+                '#',
+                'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/html/bootstrap.min.css',
+                'https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap'
+            ];
+
+            self.addEventListener('install', (e) => {
+                e.waitUntil(
+                    caches.open(CACHE_NAME).then((cache) => {
+                        return cache.addAll(ASSETS);
+                    })
+                );
+            });
+
+            self.addEventListener('fetch', (e) => {
+                e.respondWith(
+                    caches.match(e.request).then((res) => {
+                        return res || fetch(e.request);
+                    })
+                );
+            });
+        `;
+
+        if ('serviceWorker' in navigator) {
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            navigator.serviceWorker.register(swUrl)
+                .then(() => console.log('PWA Service Worker Activo de forma interna exitosamente.'))
+                .catch(err => console.log('Error registrando el SW offline:', err));
+        }
+
+        // --- MANEJO DEL BANNER DE INSTALACIÓN ---
+        let deferredPrompt;
+        const banner = document.getElementById('pwa-banner');
+        const installBtn = document.getElementById('btn-install');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // Mostrar el banner interactivo deslizando suavemente desde abajo
+            setTimeout(() => {
+                banner.classList.add('show');
+            }, 2000);
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    console.log('El usuario instaló la aplicación escolar.');
+                }
+                deferredPrompt = null;
+                banner.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
